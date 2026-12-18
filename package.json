@@ -1,0 +1,38 @@
+{
+  "name": "aex-snake",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build && vite build --mode mini --outDir dist-mini",
+    "test": "node --test tests/*.mjs",
+    "check": "tsc --noEmit",
+    "dev": "npm run build && wrangler d1 execute aex-snake-web -c wrangler.local.jsonc --local --file=schema.sql --yes && wrangler dev -c wrangler.local.jsonc --local --ip 127.0.0.1 --port 8787 --inspector-port 19932 --var SALT:localdevonly --var LOCAL_TEST:yes",
+    "admin": "node scripts/admin.mjs",
+    "dev-mini": "wrangler d1 execute aex-snake-play --persist-to .wrangler/play --local -c mini.local.jsonc --file=schema.sql --yes && wrangler dev --local --persist-to .wrangler/play -c mini.local.jsonc --ip 127.0.0.1 --port 8788 --inspector-port 19933 --var SALT:localdevonly --var LOCAL_TEST:yes --var BOT_TOKEN:localBot",
+    "integration": "node scripts/integration.mjs"
+  },
+  "dependencies": {
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "@fontsource/space-grotesk": "^5.3.1",
+    "jose": "^6.3.1",
+    "lucide-react": "^1.93.0",
+    "opencc-js": "^1.4.2",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "viem": "^2.58.13"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261214.1",
+    "@types/node": "^26.6.12",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "playwright": "^1.66.0",
+    "prettier": "^3.10.3",
+    "sharp": "^0.35.6",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4"
+  }
+}

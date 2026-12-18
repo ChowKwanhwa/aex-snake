@@ -1,0 +1,55 @@
+{
+  "name": "aex-snake-local-mini",
+  "main": "server/index.ts",
+  "compatibility_date": "2026-09-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "dist-mini",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "vars": {
+    "SITE": "mini",
+    "ORIGIN": "http://127.0.0.1:8788",
+    "SITEKEY": ""
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "aex-snake-play",
+      "database_id": "00000000-0000-4000-8000-000000000002"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "ARENA",
+        "class_name": "Arena"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "Arena"
+      ]
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "*/15 * * * *"
+    ]
+  },
+  "ratelimits": [
+    {
+      "name": "LIMIT",
+      "namespace_id": "2",
+      "simple": {
+        "limit": 90,
+        "period": 60
+      }
+    }
+  ]
+}

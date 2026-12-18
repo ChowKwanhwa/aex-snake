@@ -1,0 +1,32 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AEX Snake · 运营</title>
+<style>body{background:#072e29;color:#fff4d7;font:16px/1.6 system-ui;max-width:920px;margin:5vw auto;padding:0 16px}h1,b{color:#dcfa88}section,details{padding:22px;border:1px solid #508574;border-radius:20px;margin-bottom:20px}input,button,select{font:inherit;border:0;padding:10px;border-radius:8px;margin:5px;max-width:95%}button{background:#deff8d;color:#142820;cursor:pointer}#stats{display:flex;flex-wrap:wrap;gap:22px}b{font-size:26px;display:block}pre{white-space:pre-wrap;overflow-wrap:anywhere}summary{cursor:pointer}p{color:#c0dad1}</style>
+<h1>AEX Snake · 运营</h1><p id="state"></p><section id="stats"></section><section><h3>公告与维护</h3><input id="message" maxlength="220" size="60" placeholder="公告内容，留空清除"><label><input id="pause" type="checkbox">暂停挑战</label><button id="publish">发布</button></section>
+<details><summary>设置并锁定创世赛季</summary><p>北京时间零点起，持续 28 天。请核实 BSC 主网代币合约、精度和奖池。锁定后不可修改。</p><input id="start" type="date"><input id="pool" placeholder="AXON 整数总额"><input id="contract" size="46" placeholder="BSC 代币合约"><input id="decimals" type="number" min="0" max="36" placeholder="精度"><p>五关首次通关积分，合计 2,000 AP</p><input id="firstClear" value="100,200,300,500,900"><button id="lock">锁定赛季</button></details>
+<section><h3>账户审核</h3><pre id="reviews"></pre><input id="uid" placeholder="玩家 ID"><select id="flag"><option value="clear">审核通过</option><option value="review">待复核</option><option value="ban">取消资格</option></select><input id="reason" placeholder="原因，至少三个字"><button id="review">保存复核结果</button></section>
+<section><h3>结算</h3><p>赛后审核期为 72 小时。核定后冻结清单，不执行链上转账。</p><button id="finalize">生成最终快照</button><button id="csv">下载发放清单</button></section><details><summary>配置与最近 30 条操作</summary><pre id="audit"></pre></details>
+<script nonce="__KEY__">
+const el=k=>document.getElementById(k),v=k=>el(k).value
+async function ask(action,b={}){
+ const r=await fetch('/'+action,{method:'POST',headers:{'Content-Type':'application/json','X-Admin':'__KEY__'},body:JSON.stringify(b)})
+ if(!r.ok)throw Error(await r.text())
+ if(action==='csv'){const a=document.createElement('a');a.href=URL.createObjectURL(await r.blob());a.download='AXON-genesis.csv';a.click();return}
+ return r.json()
+}
+async function load(){
+ const s=await ask('status')
+ el('state').textContent=s.lock?'已核定':s.p.review?'赛后审核':s.p.closed?'待核定':s.p.live?'比赛中':s.c?'已排期':'公开试玩'
+ el('stats').replaceChildren()
+ for(const [k,n] of Object.entries({'注册钱包':s.total,'参赛人数':s.players,'今日活跃':s.active,'比赛局数':s.runs,'邀请绑定':s.bound,'各关人数':s.levels.join(' / '),'各池积分':s.totals.join(' / ')})){const d=document.createElement('div'),value=document.createElement('b');d.textContent=k;value.textContent=n;d.append(value);el('stats').append(d)}
+ el('reviews').textContent=JSON.stringify({accounts:s.reviews,appeals:s.appeals},null,2);el('audit').textContent=JSON.stringify({config:s.c,log:s.audit},null,2)
+ el('lock').disabled=!!s.c;el('finalize').disabled=!!s.lock||!s.p.closed||s.p.review;el('csv').disabled=!s.lock
+ el('pause').checked=!!s.notice?.pause;el('message').value=s.notice?.message||''
+}
+window.onunhandledrejection=e=>alert(e.reason.message)
+async function run(k,b){await ask(k,b);await load()}
+el('publish').onclick=()=>run('notice',{message:v('message'),pause:el('pause').checked})
+el('review').onclick=()=>run('review',{uid:v('uid'),flag:v('flag'),reason:v('reason')})
+el('lock').onclick=()=>{if(!v('decimals'))return alert('请填写代币精度');const confirm=prompt('输入 GENESIS 确认锁定');if(confirm)run('lock',{start:Date.parse(v('start'))/86400000,firstClear:v('firstClear').split(',').map(Number),pool:v('pool'),decimals:Number(v('decimals')),contract:v('contract'),confirm})}
+el('finalize').onclick=()=>{const confirm=prompt('输入 FINALIZE 核定空投清单');if(confirm)run('finalize',{confirm})}
+el('csv').onclick=()=>ask('csv')
+load()
+</script></html>

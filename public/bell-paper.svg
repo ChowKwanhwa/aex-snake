@@ -1,0 +1,13 @@
+<svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Opening bell" clip-path="url(#clip0_0_8)">
+<path id="Vector" d="M10.2439 1.45349C10.2439 0.484496 10.8293 0 12 0C13.1707 0 13.7561 0.484496 13.7561 1.45349V2.61628C16.6829 3.19767 18.5366 4.94186 19.3171 7.84884H4.68293C5.46341 4.94186 7.31707 3.19767 10.2439 2.61628V1.45349Z" fill-rule="evenodd" clip-rule="evenodd" fill="#F4EEDD"/>
+<path id="Vector_2" d="M4.39024 9.59302H19.6098L20.7805 14.8256H3.21951L4.39024 9.59302Z" fill-rule="evenodd" clip-rule="evenodd" fill="#F4EEDD"/>
+<path id="Vector_3" d="M2.63415 16.5698H21.3659L24 19.4767V20.9302H0V19.4767L2.63415 16.5698Z" fill-rule="evenodd" clip-rule="evenodd" fill="#F4EEDD"/>
+<path id="Vector_4" d="M9.07317 22.6744H14.9268C14.3415 24.2248 13.3659 25 12 25C10.6341 25 9.65854 24.2248 9.07317 22.6744Z" fill-rule="evenodd" clip-rule="evenodd" fill="#F4EEDD"/>
+</g>
+<defs>
+<clipPath id="clip0_0_8">
+<rect width="24" height="25" fill="white"/>
+</clipPath>
+</defs>
+</svg>
