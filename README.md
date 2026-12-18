@@ -10,6 +10,17 @@ V1 运行在 Web 和 Telegram 两个独立环境。游戏服务验证对局并�
 - [AEX Snake｜现行机制与 App 任务奖励方案](https://docs.google.com/document/d/1z_5ph7ox-gmURDhxm8sEiivs-8wN8sByd5UQgeQX4ls/view)
 - [AEX Snake｜首季空投预算与规则讨论稿](https://docs.google.com/document/d/1HjZotnGDkftOdbIB6pEGlkycGWO-WO36W3fq4AJ-BD4/view)
 
+## 获取源码
+
+[公开仓库](https://github.com/ChowKwanhwa/aex-snake) 的主分支为 `main`。技术交接文档以 [V1 提交 6565d01](https://github.com/ChowKwanhwa/aex-snake/tree/6565d010423d5a66d15b0c14e47ef8a6b64bba43) 为准，也可以直接[下载该版本 ZIP](https://github.com/ChowKwanhwa/aex-snake/archive/6565d010423d5a66d15b0c14e47ef8a6b64bba43.zip)。
+
+```sh
+git clone https://github.com/ChowKwanhwa/aex-snake.git
+cd aex-snake
+```
+
+已克隆的工作副本可在工作区干净的 `main` 分支执行 `git pull --ff-only`。建议在单独的功能分支开发，通过 Pull Request 评审。提交问题或日志时请删除账号、令牌、钱包地址及用户记录。
+
 ## 本地开发
 
 使用 Node.js 26、npm、Wrangler CLI 4.170.0 和 Chrome 稳定版。在仓库根目录执行以下命令。已经安装对应版本的 Wrangler 时可跳过第一行。
